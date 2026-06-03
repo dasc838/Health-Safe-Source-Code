@@ -1,0 +1,18 @@
+<app-menu></app-menu>
+<div class="citas-page">
+    <mat-card>
+        <h1>Citas Pendientes</h1>
+        <mat-list>
+            <mat-list-item *ngFor="let cita of citasList">
+                <mat-label class="text-citas">{{cita.Nombre}}:<br>{{cita.CorrPac}}</mat-label>
+                
+                <button mat-raised-button class="login-button" (click)="confirmarCita(cita.Correlativo, cita.CorrPac)">
+                    Confirmar Cita
+                    <mat-icon matSuffix>check</mat-icon>
+                </button>
+                <mat-divider [inset]="true"></mat-divider>
+            </mat-list-item>
+        </mat-list>
+
+    </mat-card>
+</div>

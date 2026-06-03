@@ -1,0 +1,12 @@
+<h1 mat-dialog-title>Ingrese seguro</h1>
+<div mat-dialog-content>
+  <p>Si algun seguro hace falta, reportelo!</p>
+  <mat-form-field appearance="fill">
+    <mat-label>Seguro</mat-label>
+    <input matInput [(ngModel)]="data.seguro">
+  </mat-form-field>
+</div>
+<div mat-dialog-actions>
+  <button mat-button (click)="onNoClick()">Cancelar</button>
+  <button mat-button [mat-dialog-close]="data.seguro" cdkFocusInitial>Ingresar</button>
+</div>

@@ -1,0 +1,52 @@
+
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-title>Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card>
+    <ion-avatar class="bibo">
+      <img [src]="p" *ngFor="let p of profile">
+    </ion-avatar>
+    <br>
+    <br>
+    <ion-chip (click)="asistenteMedico()">
+      <ion-icon name="notifications-outline"></ion-icon>
+      <ion-label>Asistente Médico</ion-label>
+    </ion-chip>
+  </ion-card>
+    
+    <form [formGroup] ="formGroupPac">
+      <ion-item fill="solid">
+        <ion-label>Nombre: </ion-label>
+        <ion-input type="text" formControlName="Nombre" readonly [value]="formGroupPac.value.Nombre"></ion-input>
+      </ion-item>
+      <ion-item fill="outline">
+        <ion-label>Edad: </ion-label>
+        <ion-input type="text" formControlName="Edad" readonly [value]="formGroupPac.value.Edad"></ion-input>
+      </ion-item>
+      <ion-item fill="outline">
+        <ion-label>Genero: </ion-label>
+        <ion-input type="text" formControlName="Sexo" readonly [value]="formGroupPac.value.Sexo"></ion-input>
+      </ion-item>
+    </form>
+    <ion-button color="secondary" expand="block" (click)="redirectName()">
+      <ion-icon name="create"></ion-icon>
+        Cambiar nombre de usuario
+    </ion-button>
+    <ion-button color="danger" expand="block" (click)="redirectPass()">
+      <ion-icon name="create"></ion-icon>
+        Cambiar contraseña
+    </ion-button>
+    <ion-button color="warning" expand="block" (click)="redirectFoto()">
+      <ion-icon name="create"></ion-icon>
+        Cambiar foto
+    </ion-button>
+    <ion-button color="success" expand="block" (click)="redirectCondiciones()">
+      <ion-icon name="list-circle"></ion-icon>
+        Condiciones
+    </ion-button>
+    
+</ion-content>

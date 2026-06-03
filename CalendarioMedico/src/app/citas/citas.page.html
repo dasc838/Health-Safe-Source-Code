@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-title>Citas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <form [formGroup]="formGroupDoc">
+    <ion-item>
+      <ion-select interface="action-sheet" placeholder="Seleccione especialidad" class="form-control" formControlName="Especialidades" (ionChange)="Doctors($event)">
+        <ion-select-option *ngFor="let esp of especialidadesList" [value]="esp.Especialidades">{{esp.Especialidades}}</ion-select-option>
+        <ion-select-option value="" selected>Cualquier doctor</ion-select-option>
+      </ion-select>
+    </ion-item>
+  </form>
+  <form [formGroup]="formGroupCita">
+    <ion-item>
+      <ion-select placeholder="Seleccione doctores" interface="action-sheet" class="form-control" formControlName="Correo_Doctor">
+        <ion-select-option *ngFor="let doc of doctoresList" [value]="doc.Correo_Doctor">{{doc.Nombre}} : {{doc.Correo_Doctor}}</ion-select-option>
+      </ion-select>
+    </ion-item>
+  <ion-item>
+    <ion-label position="floating" class="small-text" >Seleccione fecha</ion-label>
+    <br>
+    <ion-input type="date" formControlName="Fecha"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-label position="floating" class="small-text" >Seleccione hora</ion-label>
+    <br>
+    <ion-input type="time" formControlName="Hora"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-label position="floating">Motivo de la cita</ion-label>
+    <ion-input type="text" placeholder="eg: Dolor en la parte baja de la espalda" formControlName="Motivo"></ion-input>
+  </ion-item>
+  <ion-button color="primary" expand="block" (click)="redirectHome()">
+    <ion-icon name="calendar-clear"></ion-icon>
+    Agendar Cita
+  </ion-button>
+  <ion-button color="primary" expand="block" (click)="viewCalendar()">
+    <ion-icon name="calendar-outline"></ion-icon>
+    Revisar horarios del Doctor
+  </ion-button>
+</form>
+</ion-content>

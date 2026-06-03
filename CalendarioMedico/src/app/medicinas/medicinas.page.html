@@ -1,0 +1,24 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-title>medicinas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-item>
+    <ion-label position="floating" >Nombre del medicamento:</ion-label>
+    <ion-input type="text" placeholder="eg: paracetamol"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-label position="floating">¿Cuantos dias tomara el medicamento?</ion-label>
+    <ion-input type="number" placeholder="eg: 3"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-label position="floating" >¿Cada cuantas horas tomara el medicamento?</ion-label>
+    <ion-input type="number" placeholder="eg: 8"></ion-input>
+  </ion-item>
+  <ion-button color="primary" expand="block" (click)="redirectCalendar()">
+    <ion-icon name="medkit"></ion-icon>
+    Registrar medicina
+  </ion-button>
+</ion-content>

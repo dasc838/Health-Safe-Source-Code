@@ -1,0 +1,20 @@
+<app-menu></app-menu>
+<div class="citas-page">
+    <mat-card style="text-align:center;" class="profile-card">
+        <h1>Perfil</h1>
+        <mat-list>
+            <mat-list-item class="a"> <img [src]="p" *ngFor="let p of profile"> </mat-list-item>
+            <br>
+            <mat-list-item class="a"> <mat-label>Nombre: {{formGroupPac.value.Nombre}}</mat-label> </mat-list-item>
+            <mat-list-item class="a">
+                <button mat-raised-button class="login-button" (click)="cambiarFoto()">
+                    Cambiar foto de perfil
+                    <mat-icon matSuffix>check</mat-icon>
+                </button>
+             
+            </mat-list-item>
+        
+        </mat-list>
+
+    </mat-card>
+</div>

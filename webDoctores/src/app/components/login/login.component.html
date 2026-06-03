@@ -1,0 +1,124 @@
+<div class="login-page">
+  <mat-card class="scrollable-content">
+    <mat-card-title style="text-align:center;">
+      <h1>¡Bienvenido!</h1>
+      <p>Inicia sesión para continuar</p>
+    </mat-card-title>
+    <mat-tab-group mat-stretch-tabs class="example-stretched-tabs">
+      <mat-tab label="Iniciar Sesión">
+          <mat-card-content>
+            <form [formGroup]="formGroupLog">
+              <mat-form-field>
+                <mat-label>Correo</mat-label>
+                <input matInput type="email" placeholder="ejemplo@gmail.com"  formControlName="Correo_Doctor">
+                <mat-icon matSuffix>email</mat-icon>
+              </mat-form-field>
+              <span class="error_message" *ngIf="Correo_Doctor && Correo_Doctor.errors?.['required'] && Correo_Doctor.touched">Introduzca correo</span>
+              <span class="error_message" *ngIf="Correo_Doctor && Correo_Doctor.errors?.['email'] && Correo_Doctor.touched">Debe introducir un correo</span>
+              <mat-form-field>
+                <mat-label>Contraseña</mat-label>
+                <input matInput type="password" formControlName="Contraseña">
+                <mat-icon matSuffix>password</mat-icon>
+              </mat-form-field>
+              <span class="error_message" *ngIf="Contrasena && Contrasena.errors?.['required'] && Contrasena.touched">Introduzca contraseña</span>
+              <span class="error_message" *ngIf="Contrasena && Contrasena.errors?.['minlength'] && Contrasena.touched">Contraseña de 6 caracteres</span>
+              <button mat-raised-button [disabled]="formGroupLog.invalid" class="login-button" (click)="login()">
+                Iniciar Sesión
+                <mat-icon matSuffix>login</mat-icon>
+              </button>
+            </form>
+          </mat-card-content>
+      </mat-tab>
+      <mat-tab label="Registrarse">
+        <mat-card-content >
+          <form [formGroup]="formGroupReg">
+            <mat-form-field>
+              <mat-label>Correo</mat-label>
+              <input matInput type="text"  placeholder="ejemplo@gmail.com"  formControlName="Correo_Doctor">
+              <mat-icon matSuffix>email</mat-icon>
+            </mat-form-field>
+            <span class="error_message" *ngIf="Correo_Doctor2 && Correo_Doctor2.errors?.['required'] && Correo_Doctor2.touched">Correo obligatorio</span>
+              <span class="error_message" *ngIf="Correo_Doctor2 && Correo_Doctor2.errors?.['email'] && Correo_Doctor2.touched">Debe introducir un correo</span>
+              <mat-form-field>
+                <mat-label>Contraseña</mat-label>
+                <input matInput type="password" formControlName="Contraseña">
+                <mat-icon matSuffix>password</mat-icon>
+              </mat-form-field>
+              <span class="error_message" *ngIf="Contrasena2 && Contrasena2.errors?.['required'] && Contrasena2.touched">Contraseña obligatoria</span>
+              <span class="error_message" *ngIf="Contrasena2 && Contrasena2.errors?.['minlength'] && Contrasena2.touched">Contraseña de 6 caracteres</span>
+            <mat-form-field>
+              <mat-label>Nombre</mat-label>
+              <input matInput type="text" placeholder="eg: Daniel"  formControlName="Nombre1">
+              <mat-icon matSuffix>person</mat-icon>
+            </mat-form-field>
+            <span class="error_message" *ngIf="Nombre1 && Nombre1.errors?.['required'] && Nombre1.touched">Nombre es obligatorio</span>
+            <mat-form-field>
+              <mat-label>Segundo Nombre</mat-label>
+              <input matInput type="text" placeholder="eg: Andres" formControlName="Nombre2">
+              <mat-icon matSuffix>person</mat-icon>
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>Apellido</mat-label>
+              <input matInput type="text" placeholder="eg: Salguero"  formControlName="Apellido1">
+              <mat-icon matSuffix>person</mat-icon>
+            </mat-form-field>
+            <span class="error_message" *ngIf="Apellido1 && Apellido1.errors?.['required'] && Apellido1.touched">Primer apellido es obligatorio</span>
+            <mat-form-field>
+              <mat-label>Segundo Apellido</mat-label>
+              <input matInput type="text" placeholder="eg: Calderon" formControlName="Apellido2">
+              <mat-icon matSuffix>person</mat-icon>
+            </mat-form-field>
+            <span class="error_message" *ngIf="Apellido2 && Apellido2.errors?.['required'] && Apellido2.touched">Segundo apellido obligatorio</span>
+            
+            
+            <mat-form-field>
+              <mat-label>Precio consulta</mat-label>
+              <input matInput type="text" formControlName="PrecioConsulta">
+            <mat-icon matSuffix>payments</mat-icon>
+          </mat-form-field>
+          <span class="error_message" *ngIf="PrecioConsulta && PrecioConsulta.errors?.['required'] && PrecioConsulta.touched">Necesita ingresar precio de su consulta</span>
+          
+          <mat-form-field>
+            <mat-label>Numero de Colegiado</mat-label>
+            <input matInput type="text"  formControlName="NumColegiado">
+            <mat-icon matSuffix>pin</mat-icon>
+          </mat-form-field>
+          <span class="error_message" *ngIf="NumColegiado && NumColegiado.errors?.['required'] && NumColegiado.touched">el numero de colegiado es obligatorio</span>
+          <mat-form-field>
+            <mat-label>Direccion de consultorio</mat-label>
+            <input matInput type="text"  formControlName="Direccion">
+            <mat-icon matSuffix>place</mat-icon>
+          </mat-form-field>
+          <span class="error_message" *ngIf="Direccion && Direccion.errors?.['required'] && Direccion.touched">el numero de colegiado es obligatorio</span>
+            <mat-form-field>
+              <mat-label>Especialidad</mat-label>
+              <mat-select formControlName="Especialidades">
+                <mat-option *ngFor="let especialidad of especialidadesList" [value]="especialidad">{{especialidad}}</mat-option>
+              </mat-select>
+            <mat-icon matSuffix>medication</mat-icon>
+          </mat-form-field>
+          <span class="error_message" *ngIf="Especialidad && Especialidad.errors?.['required'] && Especialidad.touched">Especialidad obligatorio</span>
+          <button mat-raised-button class="login-button" (click)="openDialog2()">No esta su especialidad? Notifique</button>
+          <mat-form-field>
+            <mat-label>Seguros</mat-label>
+            <mat-select formControlName="Seguros" multiple>
+              <mat-option *ngFor="let seguro of segurosList" [value]="seguro.Seguro">{{seguro.Seguro}}</mat-option>
+            </mat-select>
+            <mat-icon matSuffix>enhanced_encryption</mat-icon>
+          </mat-form-field>
+            <button mat-raised-button class="login-button" (click)="openDialog()">No esta su seguro? Notifique</button>
+              <mat-label class="correte">Inserte foto de perfil</mat-label>
+              <br>
+              <input class="correte" type="file" (change)="uploadImage($event)">
+              <mat-icon matSuffix>file_upload</mat-icon>
+          
+            <button mat-raised-button [disabled]="formGroupReg.invalid" class="login-button" (click)="register()">
+              Registrarse
+              <mat-icon matSuffix>person_add</mat-icon>
+            </button>
+          </form>
+        </mat-card-content>
+      </mat-tab>
+    </mat-tab-group>
+  </mat-card>
+</div>

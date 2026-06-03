@@ -1,0 +1,89 @@
+
+
+<!--   <div id="container">
+    <ion-row>
+      <ion-col size ="3">
+        <ion-chip (click)="redirectPerfil()">
+          <ion-avatar>
+            <img
+              src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjYzVkYmZmIiBkPSJNMCAwaDUxMnY1MTJIMHoiLz48cGF0aCBkPSJNMjU2IDMwNGM2MS42IDAgMTEyLTUwLjQgMTEyLTExMlMzMTcuNiA4MCAyNTYgODBzLTExMiA1MC40LTExMiAxMTIgNTAuNCAxMTIgMTEyIDExMnptMCA0MGMtNzQuMiAwLTIyNCAzNy44LTIyNCAxMTJ2NTZoNDQ4di01NmMwLTc0LjItMTQ5LjgtMTEyLTIyNC0xMTJ6IiBmaWxsPSIjODJhZWZmIi8+PC9zdmc+"
+            />
+          </ion-avatar>
+          <ion-label>Perfil</ion-label>
+        </ion-chip>
+      </ion-col>
+    </ion-row>
+  </div> -->
+<ion-content padding class="bg-image">
+
+
+  <ion-tabs size="250">
+  
+    <ion-tab-bar slot="bottom">
+      <ion-tab-button tab="calendar">
+        <ion-label>Calendario</ion-label>
+        <ion-icon name="calendar"></ion-icon>
+      </ion-tab-button>
+
+      <ion-tab-button tab="articulos">
+        <ion-label>Leer Artículos</ion-label>
+        <ion-icon name="newspaper"></ion-icon>
+      </ion-tab-button>
+      <ion-tab-button tab="citas">
+        <ion-label>Programar Cita</ion-label>
+        <ion-icon name="clipboard"></ion-icon>
+      </ion-tab-button>
+    </ion-tab-bar>
+    </ion-tabs>
+
+
+    <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+      <ion-fab-button color="secondary">
+        <ion-icon name="arrow-up-circle"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-list side="top">
+        <ion-fab-button color="danger" (click)="logout()" [routerLink]="['/login']" routerLinkActive="router-link-active"><ion-icon name="log-out-outline"></ion-icon></ion-fab-button>
+        <ion-fab-button color="success" [routerLink]="['/home/doctores']" routerLinkActive="router-link-active"><ion-icon name="medical"></ion-icon></ion-fab-button>
+        <ion-fab-button color="danger" [routerLink]="['/home/recomendaciones']" routerLinkActive="router-link-active"><ion-icon name="add-circle"></ion-icon></ion-fab-button>
+        <ion-fab-button color="success" [routerLink]="['/home/perfil']" routerLinkActive="router-link-active"><ion-icon name="person-circle-outline"></ion-icon></ion-fab-button>
+      </ion-fab-list>
+    </ion-fab>
+
+
+
+</ion-content>
+
+
+
+  
+<!--   <ion-button color="tertiary" expand="block" (click)="redirectCalendar()">
+    <ion-icon name="calendar"></ion-icon>
+      Revisar calendario
+  </ion-button>
+  
+  <ion-button color="secondary" expand="block" (click)="redirectArticulos()">
+    <ion-icon name="newspaper"></ion-icon>
+      Leer Articulos
+  </ion-button>
+  <ion-button color="success" expand="block" (click)="redirectCitas()">
+    <ion-icon name="clipboard"></ion-icon>
+    Programar Cita
+  </ion-button>
+  <ion-button color="warning" expand="block" (click)="redirectRecomendaciones()">
+    <ion-icon name="add-circle"></ion-icon>
+    Recomendaciones
+  </ion-button>
+  <ion-button color="danger" expand="block" (click)="redirectDoctores()">
+    <ion-icon name="medical"></ion-icon>
+    Buscar Doctores
+  </ion-button>
+  <ion-button color="primary" expand="block" (click)="redirectHistorial()">
+    <ion-icon name="file-tray-full"></ion-icon>
+    Historial Medico
+  </ion-button>
+  <ion-button color="primary" expand="block" (click)="logout()">
+    <ion-icon name="log-out-outline"></ion-icon>
+    Logout
+  </ion-button> -->
+  
+

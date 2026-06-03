@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-title translucent="true" collapse="fade">Login</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="bg-image no-scroll" padding>
+  <div class="form ion-padding">
+    <div class="heading ion-padding">
+
+      <h1>¡Bienvenido!</h1>
+      <p>Inicia sesión para continuar</p>
+
+    <form [formGroup] ="formGroupLog">
+    
+    <ion-item fill="outline">
+      <ion-label position="floating">Correo</ion-label>
+      <ion-input type="email" placeholder="ejemplo@gmail.com" formControlName="Correo_Paciente"></ion-input>
+    </ion-item>
+    <span class="error_message" *ngIf="Correo_Paciente && Correo_Paciente.errors?.required && Correo_Paciente.touched">Introduzca correo</span>
+    <ion-item fill="outline">
+      <ion-label position="floating" >Contraseña</ion-label>
+      <ion-input type="password" formControlName="Contraseña"></ion-input>
+    </ion-item>
+    <span class="error_message" *ngIf="Contrasena && Contrasena.errors?.required && Contrasena.touched">Introduzca contraseña</span>
+    <ion-button color="secondary" expand="block" [disabled]="formGroupLog.invalid" (click)="redirectHome()">
+      <ion-icon name="log-in" ></ion-icon>
+        Iniciar sesión
+    </ion-button>
+    O sí no tienes cuenta... 
+    <ion-button color="secondary" expand="block" (click)="redirectRegister()">
+      <ion-icon name="log-in"></ion-icon>
+        Registrate
+    </ion-button>
+
+  </form>
+
+    </div>
+  </div>
+</ion-content>
+

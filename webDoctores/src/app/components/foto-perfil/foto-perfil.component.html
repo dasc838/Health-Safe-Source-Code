@@ -1,0 +1,15 @@
+<div class="citas-page">
+    <mat-card style="text-align:center;">
+        <h1>Cambiar foto</h1>
+        <br>
+        <mat-label>Inserte foto de perfil</mat-label>
+              <br>
+              <input type="file" (change)="uploadImage($event)">
+              <mat-icon matSuffix>file_upload</mat-icon>
+              <br>
+              <button mat-raised-button [disabled]="formGroupFoto.invalid" class="login-button" (click)="cambiarFoto()">
+                Cambiar foto
+                <mat-icon matSuffix>person_add</mat-icon>
+              </button>
+    </mat-card>
+</div>

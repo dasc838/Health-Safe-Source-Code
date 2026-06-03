@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-title>Articulos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- <div id="container">
+      <ion-list>
+        <ion-item>
+          <ion-select placeholder="Seleccione doctor">
+            <ion-select-option value="Dr. Salguero">Dr. Salguero</ion-select-option>
+            <ion-select-option value="Dr. Ramirez">Dr. Ramirez</ion-select-option>
+            <ion-select-option value="Dr. Sherman">Dr. Sherman</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+      <ion-list>
+        <ion-item>
+          <ion-select placeholder="Seleccione categoria">
+            <ion-select-option value="Cerdiologia">Cerdiologia</ion-select-option>
+            <ion-select-option value="Salud Mental">Salud Mental</ion-select-option>
+            <ion-select-option value="Dermatologia">Dermatologia</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+  </div> -->
+ <main *ngIf="blogPosts$ | async as blogPosts">
+    <!--<pre>
+      {{ blogPosts | json}}
+    </pre>-->
+    <div class="blog-posts-container" *ngFor="let bP of blogPosts.items">
+      <ion-img [src]="bP.fields.image.fields.file.url" alt=""></ion-img>
+      <h2>{{ bP.fields.title}}</h2>
+      <p class="author">{{bP.fields.author}}</p>
+      <p class="summary">{{bP.fields.summary}}</p>
+      <a [routerLink]="['blog', bP.sys.id]">Leer completo</a>
+    </div>
+  </main>
+
+  
+</ion-content>

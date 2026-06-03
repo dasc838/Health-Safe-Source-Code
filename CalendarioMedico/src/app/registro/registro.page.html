@@ -1,0 +1,77 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-title>Registro</ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="back" (click)="back()">
+        <ion-icon name="arrow-back-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Formulario para registro</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <form [formGroup] = "formGroupReg">
+        <ion-item>
+          <ion-label position="floating">Correo</ion-label>
+          <ion-input type="email"  placeholder="ejemplo@gmail.com" formControlName="Correo_Paciente"></ion-input>
+        </ion-item>
+        <span class="error_message" *ngIf="Correo_Paciente && Correo_Paciente.errors?.required && Correo_Paciente.touched">Debe tener un correo</span>
+        <span class="error_message" *ngIf="Correo_Paciente && Correo_Paciente.errors?.email && Correo_Paciente.touched">El campo debe ser correo</span>
+        <ion-item>
+          <ion-label position="floating">Introducir contraseña</ion-label>
+          <ion-input type="password" formControlName="Contraseña"></ion-input>
+        </ion-item>
+        <span class="error_message" *ngIf="Contrasena && Contrasena.errors?.required && Contrasena.touched">Debe ingresar contraseña</span>
+        <span class="error_message" *ngIf="Contrasena && Contrasena.errors?.minlength && Contrasena.touched">La contraseña debe tener minimo 7 caracteres</span>
+        <ion-item>
+          <ion-label position="floating">Nombre</ion-label>
+          <ion-input type="text" formControlName="Nombre1"></ion-input>
+        </ion-item>
+        <span class="error_message" *ngIf="Nombre1 && Nombre1.errors?.required && Nombre1.touched">Debe ingresar su nombre</span>
+        <ion-item>
+          <ion-label position="floating">Segundo Nombre</ion-label>
+          <ion-input type="text" formControlName="Nombre2"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Apellido</ion-label>
+          <ion-input type="text" formControlName="Apellido1"></ion-input>
+        </ion-item>
+        <span class="error_message" *ngIf="Apellido1 && Apellido1.errors?.required && Apellido1.touched">Debe ingresar su Apellido</span>
+        <ion-item>
+          <ion-label position="floating">Segundo Apellido</ion-label>
+          <ion-input type="text" formControlName="Apellido2"></ion-input>
+        </ion-item>
+        
+        <span class="error_message" *ngIf="FotoFile && FotoFile.errors?.required && FotoFile.touched">Foto de perfil obligatoria</span>
+        <ion-item>
+          <ion-label position="floating">Fecha de nacimiento</ion-label>
+              <br>
+          <ion-input type="date" formControlName="Fecha_Nacimiento"></ion-input>
+        </ion-item>
+        <span class="error_message" *ngIf="Fecha_Nacimiento && Fecha_Nacimiento.errors?.required && Fecha_Nacimiento.touched">Debe ingresar una fecha</span>
+          <ion-item>
+            <ion-select placeholder="Seleccione genero" formControlName="Género">
+              <ion-select-option value="M">Masculino</ion-select-option>
+              <ion-select-option value="F">Femenino</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <span class="error_message" *ngIf="Genero && Genero.errors?.required && Genero.touched">Debe ingresar su genero</span>
+          <ion-item>
+            <ion-label position="floating">Insertar foto de perfil</ion-label>
+            <br>
+            <ion-input type="file" (change)="uploadImage($event)"></ion-input>
+          </ion-item>
+        <ion-button color="secondary" [disabled]="formGroupReg.invalid" expand="block" (click)="redirectLogin()">
+          <ion-icon name="person"></ion-icon>
+            Registrarse
+        </ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

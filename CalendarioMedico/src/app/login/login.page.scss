@@ -1,0 +1,60 @@
+
+.form{
+    height: 50%;
+    width: 100%;
+    background-color: #ffffff;
+    right: 0;
+    left: 0;
+    bottom: 200px;
+    position: fixed;
+    margin: auto;
+    border-top-left-radius: 46px;
+    border-top-right-radius: 46px;
+    border-bottom-right-radius: 46px;
+    border-bottom-left-radius: 46px;
+
+    .heading{
+        margin-top: 10px;
+        h1{
+            font-size: 1.6rem;
+            font-weight: bolder;
+        }
+        p{
+            margin-top: 20px;
+            font-size: 1rem;
+            color: #7b7b7b;
+        }
+    }
+
+}
+
+.back{
+    background-color: #71F3FE;
+}
+
+ion-card{
+    width: 300px;
+    border-radius: 5%;
+}
+
+
+.bg-image{
+    --background: url('../../assets/img/fondo5.jpg');
+    --background-repeat: no-repeat;
+    --background-position: center;
+    --background-size: contain;
+}
+
+.no-scroll .scroll-content{
+    overflow: hidden;
+}
+
+.item-trns{
+    border-color: rgba(0, 0, 0, 0);
+	background-color: rgba(0, 0, 0, 0);
+	color: white; 
+}
+.error_message {
+    color: red;
+    margin-left: 15px;
+  }

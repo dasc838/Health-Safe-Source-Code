@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-title>Doctor</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancel()">cerrar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+  <ion-card>
+    <img  [src]="p" *ngFor="let p of profile" />
+    <ion-card-header>
+      <ion-card-title>{{doctor.Nombre}}</ion-card-title>
+      <ion-card-subtitle>{{doctor.Correo_Doctor}}</ion-card-subtitle>
+    </ion-card-header>
+  
+    <ion-card-content>
+      <ion-list>
+        <ion-item>
+
+          <ion-label>Cobro por consulta {{doctor.Precio}}</ion-label>
+        </ion-item>
+  
+        <ion-item>
+
+          <ion-label>Mi especialidad es {{doctor.Especialidad}}</ion-label>
+        </ion-item>
+        <ion-item>
+
+          <ion-label class="ion-text-wrap">Seguros afiliados: </ion-label>
+          <ion-list>
+            <ion-item *ngFor="let s of segurosList">
+              <ion-label >{{s.Seguro}}</ion-label>
+            </ion-item>
+          </ion-list>
+        </ion-item>
+        <ion-item>
+          <ion-label class="ion-text-wrap">La direccion de consultorio es: {{doctor.Direccion}}</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

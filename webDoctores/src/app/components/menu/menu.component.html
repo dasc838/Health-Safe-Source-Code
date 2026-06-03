@@ -1,0 +1,27 @@
+<mat-sidenav-container class="sidenav-container">
+    <mat-toolbar color="primary">
+      <div fxLayout="row" fxShow="false" fxShow.gt-sm>
+        <button mat-button (click)="calendar()">
+          <mat-icon>event</mat-icon>
+          Calendario
+        </button>
+        <!-- <button mat-button (click)="articulo()">
+          <mat-icon>library_add</mat-icon>
+        Crear Artículo
+      </button> -->
+        <button mat-button routerLink="/citas">
+          <mat-icon>view_agenda</mat-icon>
+        Revisar citas
+        </button>
+        <button mat-button routerLink="/perfil">
+          <mat-icon>account_circle</mat-icon>
+        Perfil
+        </button>
+        <button mat-button (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          Logout
+        </button>
+      </div>
+    </mat-toolbar>
+    <ng-content></ng-content>
+</mat-sidenav-container>

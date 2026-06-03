@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-title>Doctores</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    <form [formGroup]="formGroupDoc">
+    <ion-item>
+      <ion-select interface="action-sheet" placeholder="Seleccione especialidad" class="form-control" formControlName="Especialidades" (ionChange)="Doctors($event)">
+        <ion-select-option *ngFor="let esp of especialidadesList" [value]="esp.Especialidades">{{esp.Especialidades}}</ion-select-option>
+        <ion-select-option value="" selected>Todos los doctores</ion-select-option>
+      </ion-select>
+    </ion-item>
+  </form>
+  </ion-list>
+  <ion-list>
+    <ion-item *ngFor="let doc of doctoresList">
+    <ion-label class="ion-text-wrap">{{doc.Nombre}}</ion-label>
+    <ion-label class="ion-text-wrap">{{doc.Correo_Doctor}}</ion-label>
+    <ion-button color="secondary" expand="block" (click)="openModal(doc.Correo_Doctor)">
+      <ion-icon name="search-circle-outline"></ion-icon>
+        Ver info
+    </ion-button>
+  </ion-item>
+  </ion-list>
+</ion-content>

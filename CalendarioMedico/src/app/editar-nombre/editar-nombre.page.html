@@ -1,0 +1,25 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-title>Cambio de Nombre</ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="back" (click)="back()">
+        <ion-icon name="arrow-back-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content>
+  <br>
+  <form [formGroup] ="formGroupPac">
+    <ion-item fill="outline">
+      <ion-label position="floating">Nuevo nombre: </ion-label>
+      <ion-input type="text" formControlName="Nombre"></ion-input>
+    </ion-item>
+    <ion-button color="primary" expand="block" (click)="redirectPerfil()">
+      <ion-icon name="refresh-circle"></ion-icon>
+        Confirmar cambio
+    </ion-button>
+  </form>
+</ion-content>

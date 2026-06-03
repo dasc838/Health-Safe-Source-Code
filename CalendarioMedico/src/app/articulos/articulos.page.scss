@@ -1,0 +1,37 @@
+.blog-posts-container{
+    max-width: 400px;
+    margin: 0 auto;
+    margin-top: 10px;
+    margin-bottom: 50px;
+    padding: 10px;
+    background-color: aliceblue;
+    border-radius: 20px;
+}
+.blog-posts-container img{
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.blog-posts-container h2{
+    margin-bottom: 15px;
+    color: black;
+}
+
+.blog-posts-container .author{
+    margin-bottom: 15px;
+    color: black;
+}
+
+.blog-posts-container .summary{
+    margin-bottom: 15px;
+    color: black;
+}
+
+.blog-posts-container a{
+    text-decoration: none;
+    background-color: aqua;
+    color: black;
+    padding: 10px 15px;
+    border-radius: 2px;
+    display: inline-block;   
+}

@@ -1,0 +1,25 @@
+<app-menu></app-menu>
+<div class="citas-page">
+    <mat-card>
+<form [formGroup]="formGroupBlog" class="center-content">
+    <mat-form-field >
+      <mat-label>Ingrese titulo</mat-label>
+      <input matInput type="text" formControlName="title">
+    </mat-form-field>
+    <br>
+    <mat-form-field>
+      <mat-label>Ingrese resumen de su articulo</mat-label>
+        <input matInput type="text" formControlName="summary">
+      </mat-form-field>
+      <br>
+    <mat-label>Articulo</mat-label>
+      <quill-editor (onEditorChanged)="onChangedEditor($event)"></quill-editor>
+      <br>
+      <br>
+    <div class="btn btn-primary" (click)="loadEntry()">
+        Subir Articulo
+    </div>
+  </form>
+  </mat-card>
+</div>
+

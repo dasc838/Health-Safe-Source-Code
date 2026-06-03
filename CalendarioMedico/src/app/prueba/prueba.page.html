@@ -1,0 +1,43 @@
+<ion-toolbar color="primary">
+  <ion-buttons slot="start">
+    <ion-button (click)="close()">
+      <ion-icon name="close" slot="icon-only"></ion-icon>
+    </ion-button>
+  </ion-buttons>
+  <ion-title>Ingreso de medicamento</ion-title>
+  <ion-buttons slot="end">
+    <ion-button (click)="save()">
+      <ion-icon name="checkmark" slot="icon-only"></ion-icon>
+    </ion-button>
+  </ion-buttons>
+</ion-toolbar>
+
+<ion-content>
+  <ion-item>
+    <ion-label position="stacked">Nombre medicamento</ion-label>
+    <ion-input type="text" [(ngModel)]="event.title"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-label position="stacked">Descripcion</ion-label>
+    <ion-input type="text" [(ngModel)]="event.desc"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-label position="stacked">Cuantas veces debe tomar el medicamento</ion-label>
+    <ion-input type="number" [(ngModel)]="event.times" placeholder="Unicamente inserte numero"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-label position="stacked">Tiempo de separcion entre medicamento (en horas)</ion-label>
+    <ion-input type="number" [(ngModel)]="event.separacion" placeholder="Unicamente inserte numero"></ion-input>
+  </ion-item>
+
+  <calendar
+    *ngIf="modalReady"
+    [calendarMode]="calendar.mode"
+    [currentDate]="calendar.currentDate"
+    (onTitleChanged)="onViewTitleChanged($event)"
+    (onTimeSelected)="onTimeSelected($event)"
+    lockSwipes="true"
+  >
+  </calendar>
+  <ion-label position="stacked">*Se recomienda ingresar estos datos la primera vez que se toma un medicamento</ion-label>
+</ion-content>

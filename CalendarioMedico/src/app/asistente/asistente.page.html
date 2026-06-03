@@ -1,0 +1,20 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-title>Asistente Médico</ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="back" (click)="back()">
+        <ion-icon name="arrow-back-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+<ion-list [inset]="true">
+  <ion-item *ngFor="let rec of recomendacionesList">
+    <ion-label class="ion-text-wrap">{{rec}}</ion-label>
+  </ion-item>
+</ion-list>
+
+</ion-content>
